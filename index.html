@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashForge — AI Flashcard Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✦</span> FlashForge</div>
+      <nav>
+        <button class="nav-item active" data-screen="home">⌂ <span>Dashboard</span></button>
+        <button class="nav-item" data-screen="create">＋ <span>Create Cards</span></button>
+        <button class="nav-item" data-screen="decks">▣ <span>My Decks</span></button>
+        <button class="nav-item" data-screen="progress">◔ <span>Progress</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-card"><strong>Study streak</strong><b>7 days 🔥</b><small>Keep it going!</small></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AI-POWERED STUDY</p>
+          <h1 id="pageTitle">Good evening 👋</h1>
+        </div>
+        <button class="primary small" data-screen="create">+ New deck</button>
+      </header>
+
+      <section id="home" class="screen active">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">TURN NOTES INTO KNOWLEDGE</p>
+            <h2>Study smarter,<br><span>remember longer.</span></h2>
+            <p>Upload your notes and turn them into focused flashcards. No backend required for this demo.</p>
+            <button class="primary" data-screen="create">Create flashcards →</button>
+          </div>
+          <div class="hero-art"><div class="floating-card card-back"></div><div class="floating-card card-front">Q<br><strong>What is photosynthesis?</strong><small>Tap to reveal</small></div></div>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span>Cards studied</span><b>128</b><small>↑ 18% this week</small></div>
+          <div class="stat"><span>Study time</span><b>4h 32m</b><small>↑ 42m this week</small></div>
+          <div class="stat"><span>Mastery</span><b>76%</b><small>Keep practicing</small></div>
+        </div>
+
+        <div class="section-head"><div><h3>Recent decks</h3><p>Your latest study material</p></div><button class="text-btn" data-screen="decks">View all →</button></div>
+        <div class="deck-grid">
+          <button class="deck" data-open-deck="biology"><span class="icon">🧬</span><strong>Biology — Photosynthesis</strong><small>24 cards · 76% mastered</small><div class="bar"><i style="width:76%"></i></div></button>
+          <button class="deck" data-open-deck="dbms"><span class="icon">🗄️</span><strong>DBMS — Normalization</strong><small>18 cards · 61% mastered</small><div class="bar"><i style="width:61%"></i></div></button>
+          <button class="deck" data-open-deck="javascript"><span class="icon">JS</span><strong>JavaScript — Promises</strong><small>20 cards · 44% mastered</small><div class="bar"><i style="width:44%"></i></div></button>
+        </div>
+      </section>
+
+      <section id="create" class="screen">
+        <div class="page-intro"><p class="eyebrow">NEW DECK</p><h2>Create your flashcards</h2><p>For now, the frontend uses sample cards. Later, this button can call your AI backend.</p></div>
+        <div class="creator">
+          <label>Deck title<input id="deckTitle" value="Biology — Photosynthesis"></label>
+          <label>Subject<select id="subject"><option>Biology</option><option>DBMS</option><option>JavaScript</option><option>Other</option></select></label>
+          <label>Upload notes<div id="dropzone" class="dropzone"><input type="file" id="fileInput" accept=".pdf,.txt,.doc,.docx"><span class="upload-icon">↑</span><strong>Drop your notes here</strong><small>PDF, DOCX or TXT · up to 10 MB</small><span id="fileName"></span></div></label>
+          <label>Or paste your notes<textarea id="notes" placeholder="Paste lecture notes here..."></textarea></label>
+          <div class="generate-row"><button id="generateBtn" class="primary">Generate flashcards ✨</button><span>Demo mode · sample AI output</span></div>
+        </div>
+      </section>
+
+      <section id="decks" class="screen">
+        <div class="page-intro"><p class="eyebrow">YOUR LIBRARY</p><h2>My decks</h2><p>Pick a deck and start reviewing.</p></div>
+        <div class="deck-grid large">
+          <button class="deck" data-open-deck="biology"><span class="icon">🧬</span><strong>Biology — Photosynthesis</strong><small>24 cards · 76% mastered</small><div class="bar"><i style="width:76%"></i></div></button>
+          <button class="deck" data-open-deck="dbms"><span class="icon">🗄️</span><strong>DBMS — Normalization</strong><small>18 cards · 61% mastered</small><div class="bar"><i style="width:61%"></i></div></button>
+          <button class="deck" data-open-deck="javascript"><span class="icon">JS</span><strong>JavaScript — Promises</strong><small>20 cards · 44% mastered</small><div class="bar"><i style="width:44%"></i></div></button>
+          <button class="deck new-deck" data-screen="create">＋<strong>Create new deck</strong></button>
+        </div>
+      </section>
+
+      <section id="progress" class="screen">
+        <div class="page-intro"><p class="eyebrow">YOUR LEARNING</p><h2>Progress</h2><p>Track how consistently you review.</p></div>
+        <div class="progress-layout">
+          <div class="progress-card"><span>Overall mastery</span><b>76%</b><div class="circle">76%</div><p>You're improving steadily.</p></div>
+          <div class="progress-card"><span>This week</span><b>128 cards</b><div class="big-bars"><i style="height:55%"></i><i style="height:72%"></i><i style="height:44%"></i><i style="height:88%"></i><i style="height:64%"></i><i style="height:95%"></i><i style="height:78%"></i></div><small>Mon&nbsp;&nbsp; Tue&nbsp;&nbsp; Wed&nbsp;&nbsp; Thu&nbsp;&nbsp; Fri&nbsp;&nbsp; Sat&nbsp;&nbsp; Sun</small></div>
+        </div>
+      </section>
+
+      <section id="study" class="screen">
+        <div class="study-top"><button class="text-btn" data-screen="decks">← Back to decks</button><span id="studyCount">1 / 5</span></div>
+        <div class="study-wrap">
+          <p class="eyebrow" id="studyDeck">BIOLOGY</p>
+          <h2>Review your cards</h2>
+          <div id="flashcard" class="flashcard">
+            <div class="card-face front"><span>QUESTION</span><h3 id="question"></h3><small>Click the card to reveal the answer</small></div>
+            <div class="card-face back"><span>ANSWER</span><h3 id="answer"></h3><small>Click to see the question</small></div>
+          </div>
+          <div class="study-actions"><button class="secondary" id="hardBtn">Need revision</button><button class="secondary" id="easyBtn">Got it ✓</button></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
